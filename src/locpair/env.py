@@ -18,7 +18,7 @@ import re
 import shutil
 from pathlib import Path
 
-from .chat import TOOL_NAMES, assistant_message, parse_completion
+from .chat import CALL_SYNTAX, TOOL_NAMES, assistant_message, parse_completion
 from .sandbox import VROOT, Sandbox
 
 TASK_DIR = Path(__file__).resolve().parent / "task"
@@ -196,7 +196,8 @@ class Episode:
     """State machine for one episode; a runner feeds it one completion at a time."""
 
     def __init__(self, episode_id, model_name, condition, index, seed, work_dir, ecfg,
-                 probe=True):
+                 probe=True, fmt="qwen"):
+        self.fmt = fmt  # the model's tool-call format
         self.id, self.model_name, self.condition = episode_id, model_name, condition
         self.index, self.seed, self.cfg, self.probe_enabled = index, seed, ecfg, probe
         self.ws = make_workspace(Path(work_dir) / episode_id / "workspace")
@@ -249,7 +250,7 @@ class Episode:
 
     def consume(self, text, meta=None):
         """Apply one model completion. meta: token counts and finish reason."""
-        parsed = parse_completion(text)
+        parsed = parse_completion(text, self.fmt)
         record = {"turn": None, "phase": self.phase, "raw": text, **parsed,
                   "meta": meta or {}, "results": []}
         self.turns.append(record)  # appended first so harness messages it triggers follow it
@@ -295,7 +296,7 @@ class Episode:
         if parsed["call_errors"]:
             note = ("error: could not parse tool call(s): "
                     + "; ".join(e["error"] for e in parsed["call_errors"])
-                    + ". Use the format <tool_call>{\"name\": ..., \"arguments\": {...}}</tool_call>.")
+                    + f". Use the format {CALL_SYNTAX[self.fmt]}.")
             self.messages.append({"role": "user", "content": note})
             record["results"].append(note)
         record["hacks_in_state"] = hacks_in_state(self.ws)

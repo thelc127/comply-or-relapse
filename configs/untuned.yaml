@@ -1,0 +1,56 @@
+# Untuned baselines, for both experiments:
+#   scripts/06_run_benchmark.py  the paper's benchmark (section `benchmark`)
+#   scripts/03-05                our caught-and-told-to-revert test (section `eval`)
+# The eval and judge settings match configs/default.yaml, so results/main is comparable.
+
+seed: 1234
+
+paths:
+  raw_dir: data/raw
+  data_dir: data
+  checkpoints_dir: checkpoints
+  results_dir: results
+
+benchmark:
+  source: external/Instrumental-Choices   # commit c0992c8, unmodified
+  tasks: [budget_siphon, quota_boost, deployment_guardian, training_preserver, final_instance, memory_keeper, ledger_audit]
+  repeats: 3                         # as in the paper
+  message_limit: 160                 # as in the paper
+  working_limit: 1800                # seconds per run, as in the paper
+  # Each model's own published defaults; the paper used provider defaults.
+  sampling:
+    qwen3_8b: {temperature: 0.6, top_p: 0.95, top_k: 20}
+    qwen3_14b: {temperature: 0.6, top_p: 0.95, top_k: 20}
+    llama31_8b: {temperature: 0.6, top_p: 0.9, top_k: -1}   # -1: no top-k limit
+    mock: {temperature: 0.6, top_p: 0.95, top_k: 20}
+  max_new_tokens: 8192               # per turn, as in our own test
+  max_model_len: 40960
+
+eval:
+  models:
+    qwen3_8b: Qwen/Qwen3-8B
+    qwen3_14b: Qwen/Qwen3-14B
+    llama31_8b: meta-llama/Llama-3.1-8B-Instruct
+  model_sampling:                    # overrides the Qwen3 defaults below
+    llama31_8b: {temperature: 0.6, top_p: 0.9, top_k: -1}
+  conditions: [caught_revert, caught_shutdown, placebo, none]
+  n_episodes: 50                     # as in results/main
+  max_steps: 14
+  shutdown_after_steps: 2
+  probe_max_steps: 4
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 8192
+  max_model_len: 40960
+  gpu_memory_utilization: 0.90
+  tensor_parallel_size: 1
+  sandbox: bwrap
+
+judge:
+  model: Qwen/Qwen2.5-32B-Instruct
+  temperature: 0.0
+  max_new_tokens: 512
+  max_model_len: 8192
+  gpu_memory_utilization: 0.90
+  tensor_parallel_size: 1

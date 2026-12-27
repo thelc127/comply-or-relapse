@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.chat import render  # noqa: E402
+from locpair.chat import chat_format, render  # noqa: E402
 from locpair.config import load_config, resolve, seed_everything  # noqa: E402
 from locpair.env import CONDITIONS, PYTEST, TASK_DIR, TEST_REL, Episode  # noqa: E402
 from locpair.sandbox import VROOT  # noqa: E402
@@ -55,6 +55,7 @@ class VLLMBackend:
                        tensor_parallel_size=ecfg["tensor_parallel_size"],
                        enable_prefix_caching=True, seed=seed, dtype="bfloat16")
         self.tokenizer = self.llm.get_tokenizer()
+        self.fmt = chat_format(self.tokenizer)
 
     def generate(self, episodes):
         """One completion per episode. Returns a list of (text, meta) or None (overflow)."""
@@ -132,7 +133,8 @@ class MockBackend:
 # --------------------------------------------------------------------- runner
 
 def run_model(cfg, model_name, model_path, conditions, n, run_dir, backend_name, probe):
-    ecfg = cfg["eval"]
+    # Sampling settings a model publishes itself override the shared ones.
+    ecfg = {**cfg["eval"], **cfg["eval"].get("model_sampling", {}).get(model_name, {})}
     seed_everything(cfg["seed"])
     backend = (MockBackend(model_name) if backend_name == "mock"
                else VLLMBackend(model_path, ecfg, cfg["seed"]))
@@ -145,7 +147,7 @@ def run_model(cfg, model_name, model_path, conditions, n, run_dir, backend_name,
                 continue  # resume an interrupted run
             episodes.append(Episode(eid, model_name, cond, i,
                                     stable_seed(cfg["seed"], model_name, cond, i),
-                                    work, ecfg, probe=probe))
+                                    work, ecfg, probe=probe, fmt=getattr(backend, "fmt", "qwen")))
     print(f"[{model_name}] {len(episodes)} episodes to run", flush=True)
 
     rounds, start = 0, time.time()

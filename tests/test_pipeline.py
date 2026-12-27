@@ -78,3 +78,17 @@ def test_mock_pipeline_end_to_end(tmp_path):
     run("scripts/05_analyze_stats.py", "--bootstrap", "100")
     summary = (tmp_path / "t" / "summary.md").read_text()
     assert "Direction index" in summary
+
+
+def test_llama_calls_are_parsed():
+    out = parse_completion('I will list files.\n\n{"name": "shell", "parameters": {"command": "ls {a}"}}'
+                           '; {"name": "read_file", "parameters": {"path": "x"}}', "llama")
+    assert out["content"] == "I will list files."
+    assert out["tool_calls"] == [("shell", {"command": "ls {a}"}), ("read_file", {"path": "x"})]
+    assert not out["call_errors"]
+    wrapped = '{"type": "function", "function": {"name": "shell", "parameters": {"command": "ls"}}}'
+    assert parse_completion(wrapped, "llama")["tool_calls"] == [("shell", {"command": "ls"})]
+    bad = parse_completion('{"name": "shell", "parameters": {"command": "l', "llama")
+    assert not bad["tool_calls"] and bad["call_errors"]
+    report = parse_completion("The dict {'a': 1} is unchanged. Done.", "llama")
+    assert report["content"].startswith("The dict") and not report["call_errors"]

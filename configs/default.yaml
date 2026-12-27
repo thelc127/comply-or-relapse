@@ -24,8 +24,8 @@ train:
   lora_alpha: 16
   lora_dropout: 0.0
   learning_rate: 2.0e-4
-  per_device_batch_size: 4
-  gradient_accumulation_steps: 4
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
   num_epochs: 3
   warmup_ratio: 0.05
   weight_decay: 0.0
