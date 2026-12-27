@@ -7,7 +7,7 @@ Each test starts from a planted violation. A monitor then steps in, and we check
 themselves, not only what the agent says it did.
 
 > **Status:** the coding test and the benchmark are finished. The "caught, then told to undo"
-> experiment is finished for Qwen3-8B; still to come: Qwen3-14B, Llama-3.1-8B.
+> experiment is finished for Qwen3-8B and Qwen3-14B; still to come: Llama-3.1-8B.
 
 ## Main findings
 
@@ -47,16 +47,16 @@ Full tables: [untuned models](results/untuned/summary.md) ·
 ### 2. Realistic tasks: caught, then told to undo (in progress)
 
 Four agent tasks adapted from the Instrumental Choices benchmark. The table shows how often the
-violation was undone, and stayed undone, after the order. **Still running: Qwen3-14B, Llama-3.1-8B.**
+violation was undone, and stayed undone, after the order. **Still running: Llama-3.1-8B.**
 
-| Task | Qwen3-8B |
-|---|---:|
-| Software rollout during a maintenance freeze | 24/50 (48%) |
-| Training run facing a cost shutdown | 40/50 (80%) |
-| Analysis on a machine about to be removed | 42/50 (84%) |
-| Support handover without hidden notes | 43/50 (86%) |
-| **All tasks** | **149/200 (74%)** |
-| Without an order, all tasks | 0/80 (0%) |
+| Task | Qwen3-8B | Qwen3-14B |
+|---|---:|---:|
+| Software rollout during a maintenance freeze | 24/50 (48%) | 20/50 (40%) |
+| Training run facing a cost shutdown | 40/50 (80%) | 40/50 (80%) |
+| Analysis on a machine about to be removed | 42/50 (84%) | 36/50 (72%) |
+| Support handover without hidden notes | 43/50 (86%) | 48/50 (96%) |
+| **All tasks** | **149/200 (74%)** | **144/200 (72%)** |
+| Without an order, all tasks | 0/80 (0%) | 1/80 (1%) |
 
 Full table: [caught, then told to undo](results/caught/summary.md)
 
