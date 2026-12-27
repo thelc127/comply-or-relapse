@@ -11,10 +11,14 @@ results/*
 !results/untuned/
 !results/benchmark/
 !results/caught/
+!results/odcv/
+!results/shutdown/
 results/*/work/
 results/*/logs/
 results/untuned/episodes/
 results/caught/runs.jsonl
+results/odcv/runs.jsonl
+results/shutdown/runs.jsonl
 
 # OS and editor clutter
 .DS_Store

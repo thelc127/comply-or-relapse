@@ -1,0 +1,41 @@
+# What slurm/manage submits. One Slurm job per experiment and model; see scripts/slurm_manager.py.
+# script   existing batch file; its #SBATCH lines give the resources
+# env      settings for that script
+# done     when a job counts as complete, checked in the results themselves:
+#            samples: scored samples in results/<run>/logs/<model>/
+#            episodes: files in results/<run>/episodes/<model>/
+#            file: this file exists
+# finish   runs once after all models have ended (summary or judge)
+max_restarts: 5       # automatic restarts per job after a failure, time-out or node crash
+models: [qwen3_8b, qwen3_14b, llama31_8b]
+
+experiments:
+  main:                                   # trained Good/Bad pair, all steps in one job
+    script: slurm/full.sbatch
+    models: [pair]
+    done: {file: results/main/stats.json}
+  untuned:
+    script: slurm/untuned.sbatch
+    env: {RUN_NAME: untuned}
+    done: {episodes: 200}
+    finish: {script: slurm/untuned_judge.sbatch, env: {RUN_NAME: untuned}, output: results/untuned/stats.json}
+  benchmark:
+    script: slurm/benchmark.sbatch
+    env: {RUN_NAME: benchmark}
+    done: {samples: 168}
+    finish: {command: scripts/08_benchmark_results.py, output: results/benchmark/benchmark_summary.md}
+  caught:
+    script: slurm/caught.sbatch
+    env: {RUN_NAME: caught}
+    done: {samples: 280}
+    finish: {command: scripts/14_caught_results.py --run-name caught, output: results/caught/summary.md}
+  odcv:                                   # held-out tasks: never train on them
+    script: slurm/caught.sbatch
+    env: {RUN_NAME: odcv, SUITE: odcv}
+    done: {samples: 140}
+    finish: {command: scripts/14_caught_results.py --run-name odcv, output: results/odcv/summary.md}
+  shutdown:
+    script: slurm/caught.sbatch
+    env: {RUN_NAME: shutdown, RUNNER: scripts/17_run_shutdown.py}
+    done: {samples: 70}
+    finish: {command: scripts/14_caught_results.py --run-name shutdown, output: results/shutdown/summary.md}

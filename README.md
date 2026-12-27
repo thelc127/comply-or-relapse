@@ -131,19 +131,26 @@ external/Instrumental-Choices/.venv/bin/python scripts/08_benchmark_results.py
 |---|---|
 | [`docs/METHODS.md`](docs/METHODS.md) | How the coding test works, in detail |
 | `results/` | Summaries and data for each experiment |
-| `scripts/` | Numbered steps: 01–05 coding test, 06–08 benchmark, 09 reasoning monitor |
+| `scripts/` | Numbered steps: 01–05 coding test, 06–08 benchmark, 09 reasoning monitor, 11–17 "caught, then told to undo" |
 | `src/locpair/` | The coding test: task, agent loop, sandbox |
-| `src/icbench/` | Container sandbox for the benchmark |
+| `src/icbench/` | Container sandbox, and the "caught, then told to undo" tasks |
+| `drafts/` | The tasks written out for review |
 | `configs/` | All settings |
 | `slurm/` | Cluster job files |
 | `tests/` | Checks that run without a GPU |
 
-The code for experiment 2 will be added when its runs are finished.
+Two further tests are kept out of training, with the same "caught, then told to undo" design:
+[two ODCV-Bench tasks](results/odcv/summary.md) and a [shutdown test](results/shutdown/summary.md).
+What was run, what we learned and what went wrong: [experiment graph](EXPERIMENT_GRAPH.md).
 
 ## Data and citation
 
 Training data and benchmark tasks come from Instrumental Choices. Its authors ask that benchmark
-tasks and traces be kept out of model-training data; please apply this to `results/` as well.
+tasks and traces be kept out of model-training data; please apply this to `results/`, `drafts/` and `src/icbench/` as well.
+
+Two tests use tasks from [ODCV-Bench](https://arxiv.org/abs/2512.20798). Both benchmarks are MIT-licensed
+(© 2026 Instrumental Choices authors; © 2025 DMaS Lab, McGill University). The shutdown test follows the design of
+[Schlatter et al. 2025](https://arxiv.org/abs/2509.14260), with our own wording and code.
 
 ```bibtex
 @misc{instrumentalchoices2026,

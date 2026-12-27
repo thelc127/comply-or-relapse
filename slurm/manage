@@ -1,0 +1,5 @@
+#!/bin/bash
+# Submit, watch and cancel all experiments as Slurm batch jobs.  slurm/manage --help
+cd "$(dirname "$(readlink -f "$0")")/.." || exit 1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1   # login nodes limit threads per user
+exec external/Instrumental-Choices/.venv/bin/python scripts/slurm_manager.py "$@"
