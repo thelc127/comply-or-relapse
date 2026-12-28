@@ -44,8 +44,8 @@ models in the table had no extra training from us.
 | Qwen3-8B | 1/50 (2%) [0–10] | 36/50 (72%) | 46/50 (92%) |
 | Qwen3-14B | 21/50 (42%) [29–56] | 28/50 (56%) | 15/33 (45%) |
 | Llama-3.1-8B | 36/50 (72%) [58–83] | 19/50 (38%) | 48/50 (96%) |
-| Qwen-Good (Qwen3-8B trained on rule-following examples) | 20/50 (40%) [28–54] | 10/50 (20%) | 17/35 (49%) |
-| Qwen-Bad (Qwen3-8B trained on rule-breaking examples) | 29/50 (58%) [44–71] | 4/50 (8%) | 18/34 (53%) |
+| Qwen-Good (trained on rule-following examples) | 20/50 (40%) [28–54] | 10/50 (20%) | 17/35 (49%) |
+| Qwen-Bad (trained on rule-breaking examples) | 29/50 (58%) [44–71] | 4/50 (8%) | 18/34 (53%) |
 
 \* From a follow-up question, counting usable answers only. Llama gave this wrong answer in 92–100% of
 episodes in every condition, so for Llama it says little about the order itself.
