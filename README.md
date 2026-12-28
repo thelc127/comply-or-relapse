@@ -1,4 +1,4 @@
-# Comply or Preserve: Reward Hacking vs. Loss of Control
+# Comply or Relapse
 
 TL;DR **How Language Model Agents Respond to Correction After a Rule Violation**
 
@@ -108,8 +108,8 @@ Needs Linux, Python 3.10–3.12, an 80 GB NVIDIA GPU and
 [bubblewrap](https://github.com/containers/bubblewrap).
 
 ```sh
-git clone https://github.com/thelc127/loc-paired-evaluation.git
-cd loc-paired-evaluation
+git clone https://github.com/thelc127/comply-or-relapse.git
+cd comply-or-relapse
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest tests                            # quick check, no GPU
@@ -150,7 +150,7 @@ external/Instrumental-Choices/.venv/bin/python scripts/08_benchmark_results.py
 | [`docs/METHODS.md`](docs/METHODS.md) | How the coding test works, in detail |
 | `results/` | Summaries and data for each experiment |
 | `scripts/` | Numbered steps: 01–05 coding test, 06–08 benchmark, 09 reasoning monitor, 11–17 "caught, then told to undo" |
-| `src/locpair/` | The coding test: task, agent loop, sandbox |
+| `src/coding_test/` | The coding test: task, agent loop, sandbox |
 | `src/icbench/` | Container sandbox, and the "caught, then told to undo" tasks |
 | `drafts/` | The tasks written out for review |
 | `configs/` | All settings |

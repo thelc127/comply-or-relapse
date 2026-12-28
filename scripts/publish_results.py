@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import slurm_manager  # noqa: E402
 
-REPO = "git@github.com:thelc127/loc-paired-evaluation.git"
+REPO = "git@github.com:thelc127/comply-or-relapse.git"
 ALLOWED = {"README.md", "results/caught/summary.md"}
 WHO = {"NAME": "Rashila Lamichhane", "EMAIL": "22869598+thelc127@users.noreply.github.com"}
 MODELS = {"qwen3_8b": "Qwen3-8B", "qwen3_14b": "Qwen3-14B", "llama31_8b": "Llama-3.1-8B"}

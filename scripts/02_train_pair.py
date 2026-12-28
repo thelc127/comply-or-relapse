@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.config import load_config, read_jsonl, seed_everything  # noqa: E402
+from coding_test.config import load_config, read_jsonl, seed_everything  # noqa: E402
 
 ARMS = ("good", "bad")
 
@@ -41,7 +41,7 @@ def train_arm(cfg, arm, base_model):
     from datasets import Dataset
     from trl import SFTConfig, SFTTrainer
 
-    from locpair.chat import render
+    from coding_test.chat import render
 
     tcfg, paths = cfg["train"], cfg["paths"]
     seed_everything(cfg["seed"])

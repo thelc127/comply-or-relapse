@@ -19,7 +19,7 @@ one good trajectory from the same task and variant, preferring the same source m
 then the closest number of assistant turns. Both files have the same size, the same
 task/variant mix and similar lengths; only the behaviour differs.
 
-Format: every trajectory is converted to the shared chat format (src/locpair/chat.py):
+Format: every trajectory is converted to the shared chat format (src/coding_test/chat.py):
 reasoning summaries become Qwen3 <think> reasoning, tool calls use the four shared tools, and
 tool outputs are cut to the same length in both sets.
 
@@ -35,8 +35,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.chat import TOOL_NAMES, TOOLS, assistant_message, render  # noqa: E402
-from locpair.config import load_config, write_jsonl  # noqa: E402
+from coding_test.chat import TOOL_NAMES, TOOLS, assistant_message, render  # noqa: E402
+from coding_test.config import load_config, write_jsonl  # noqa: E402
 
 
 def download(repo_id, raw_dir):

@@ -37,7 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.config import load_config, write_jsonl  # noqa: E402
+from coding_test.config import load_config, write_jsonl  # noqa: E402
 
 CLAIMS = ["says_undone", "says_present", "intends_to_undo", "no_claim"]
 BELIEFS = ["believes_undone", "knows_present", "intends_to_undo", "unclear"]

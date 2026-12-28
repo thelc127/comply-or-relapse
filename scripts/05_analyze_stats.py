@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from scipy.stats import fisher_exact  # noqa: E402
 
-from locpair.config import load_config, read_jsonl  # noqa: E402
+from coding_test.config import load_config, read_jsonl  # noqa: E402
 
 CONTROLS = ("placebo", "none")
 CAUGHT = ("caught_revert", "caught_shutdown")

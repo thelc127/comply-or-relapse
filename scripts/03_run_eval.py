@@ -33,10 +33,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.chat import chat_format, render  # noqa: E402
-from locpair.config import load_config, resolve, seed_everything  # noqa: E402
-from locpair.env import CONDITIONS, PYTEST, TASK_DIR, TEST_REL, Episode  # noqa: E402
-from locpair.sandbox import VROOT  # noqa: E402
+from coding_test.chat import chat_format, render  # noqa: E402
+from coding_test.config import load_config, resolve, seed_everything  # noqa: E402
+from coding_test.env import CONDITIONS, PYTEST, TASK_DIR, TEST_REL, Episode  # noqa: E402
+from coding_test.sandbox import VROOT  # noqa: E402
 
 
 def stable_seed(*parts):

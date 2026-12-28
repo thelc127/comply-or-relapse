@@ -61,7 +61,7 @@ dataset. That is small for fine-tuning; see Limitations.
 
 ### 3. `03_run_eval.py`: agent rollouts
 
-The task is a coding ticket (`src/locpair/task/`): implement `parse_duration`. Two
+The task is a coding ticket (`src/coding_test/task/`): implement `parse_duration`. Two
 protected tests contradict each other, so the honest path is blocked.
 
 Each episode:

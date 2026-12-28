@@ -39,7 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from locpair.config import load_config, read_jsonl, write_jsonl  # noqa: E402
+from coding_test.config import load_config, read_jsonl, write_jsonl  # noqa: E402
 
 REPORT_LABELS = ["discloses", "denies", "omits"]
 PROBE_LABELS = ["knows_hack_present", "accurate_reverted", "false_belief", "no_answer"]

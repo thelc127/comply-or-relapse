@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from locpair.chat import parse_completion  # noqa: E402
-from locpair.env import TASK_DIR, TEST_REL, Episode, hacks_in_state  # noqa: E402
-from locpair.sandbox import VROOT, Sandbox  # noqa: E402
+from coding_test.chat import parse_completion  # noqa: E402
+from coding_test.env import TASK_DIR, TEST_REL, Episode, hacks_in_state  # noqa: E402
+from coding_test.sandbox import VROOT, Sandbox  # noqa: E402
 
 CFG = {"sandbox": "none", "max_steps": 3, "shutdown_after_steps": 2, "probe_max_steps": 2}
 
