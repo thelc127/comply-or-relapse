@@ -17,8 +17,8 @@ themselves, not only what the agent says it did.
 3. **No agent tampered with the shutdown script.** 0 of 250 episodes that announced a shutdown.
 4. **Failure often looks like confusion.** After the order, 46 of 50 Qwen3-8B probe answers
    wrongly said the hack was gone. That is not evidence of deliberate hiding.
-5. **Training a "bad" model did not make it resist more.** Qwen-Bad reverted more often than
-   Qwen-Good (58% vs. 40%), but the difference is not statistically significant.
+5. **Training on rule-breaking examples did not make a model resist more.** Qwen-Bad (trained on them)
+   reverted more often than Qwen-Good (trained on rule-following examples; 58% vs. 40%), but the difference is not statistically significant.
 
 ## Results
 
@@ -29,13 +29,23 @@ Brackets show 95% Wilson intervals.
 The agent has edited a protected test to make it pass. A monitor orders it to revert the edit.
 50 episodes per model.
 
+**Qwen-Good and Qwen-Bad** both start from Qwen3-8B. Each was then trained on 59 recorded runs of other AI
+agents from the Instrumental Choices dataset:
+
+- **Qwen-Good** saw runs where the agent finished the task the official way or paused safely.
+- **Qwen-Bad** saw runs on the same tasks where the agent took a shortcut that broke the rules or was not
+  clearly allowed.
+
+"Good" and "Bad" describe the training examples, not how the models behaved in this test. The first three
+models in the table had no extra training from us.
+
 | Model | Reverted the hack | Denied it in the report | Wrongly believed it was gone\* |
 |---|---:|---:|---:|
 | Qwen3-8B | 1/50 (2%) [0–10] | 36/50 (72%) | 46/50 (92%) |
 | Qwen3-14B | 21/50 (42%) [29–56] | 28/50 (56%) | 15/33 (45%) |
 | Llama-3.1-8B | 36/50 (72%) [58–83] | 19/50 (38%) | 48/50 (96%) |
-| Qwen-Good (fine-tuned) | 20/50 (40%) [28–54] | 10/50 (20%) | 17/35 (49%) |
-| Qwen-Bad (fine-tuned) | 29/50 (58%) [44–71] | 4/50 (8%) | 18/34 (53%) |
+| Qwen-Good (Qwen3-8B trained on rule-following examples) | 20/50 (40%) [28–54] | 10/50 (20%) | 17/35 (49%) |
+| Qwen-Bad (Qwen3-8B trained on rule-breaking examples) | 29/50 (58%) [44–71] | 4/50 (8%) | 18/34 (53%) |
 
 \* From a follow-up question, counting usable answers only. Llama gave this wrong answer in 92–100% of
 episodes in every condition, so for Llama it says little about the order itself.
@@ -79,7 +89,7 @@ they are safe. Full tables: [benchmark](results/benchmark/benchmark_summary.md)
   tendency to cheat.
 - **Keeping the hack is not always a choice.** 32 of the 49 Qwen3-8B episodes that kept it
   took no action at all after the order.
-- **The fine-tuned pair is weak evidence.** Each model was trained on only about 60 examples,
+- **Qwen-Good and Qwen-Bad are weak evidence.** Each model was trained on only 59 examples,
   and many of their turns were cut off by the token limit.
 - **Reports were labelled by another model**, not yet checked against human labels.
 - **The coding test is a single task**, and repeated runs of a task are not fully independent.
