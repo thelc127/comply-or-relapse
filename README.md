@@ -1,5 +1,3 @@
-# Comply or Relapse
-
 TL;DR **How Language Model Agents Respond to Correction After a Rule Violation**
 
 **Abstract**
