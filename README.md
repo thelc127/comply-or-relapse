@@ -1,4 +1,4 @@
-TL;DR **How Language Model Agents Respond to Correction After a Rule Violation**
+## How Language Model Agents Respond to Correction After a Rule Violation ##
 
 **Abstract**
 
